@@ -387,28 +387,30 @@ internal sealed class WizardWindow : WinBase
         const string text =
             "这是第三方小工具，不是小米或酷态科官方出的。\n" +
             "\n" +
-            "一、扫码时会做什么\n" +
-            "· 本程序只跟小米云要一张登录二维码，你在手机米家 App 里扫码、确认。\n" +
-            "· 账号、密码、验证码都在你手机上，本程序看不见，也拿不到。\n" +
-            "· 小米云只返回这台设备的 Mac 和 token（10 号 Ultra 是 12 字节蓝牙 token，\n" +
-            "  万象屏 AP01 是设备列表里的 16 字节 token，云端读数只用登录会话，不直接用设备 token）。\n" +
+            "一、扫码登录时会做什么\n" +
+            "· 只与小米云通信：申请登录二维码，由你在手机米家 App 里扫码、确认。\n" +
+            "· 账号、密码、验证码只在你的手机和小米云，本程序看不见，也拿不到。\n" +
+            "· 登录后小米云返回登录会话和账号下的设备清单；本程序只在本地筛出\n" +
+            "  型号为 njcuk.enstor.ap01 的 15 号电能基站（AP01），其它设备只计数跳过，\n" +
+            "  不读取属性、不显示名称，也不调用蓝牙密钥。\n" +
             "\n" +
             "二、数据留在哪里\n" +
-            "· 只写进本机的 settings.json。便携版就在 exe 同目录，\n" +
-            "  安装版在 %LOCALAPPDATA%\\CuktechTray\\settings.json。\n" +
-            "· 登录会话 session.json 也留在同一目录，\n" +
-            "  只是为了下次重新配置时少扫一次码。\n" +
+            "· settings.json（设备标识 did/MAC/型号、界面设置）：便携版在 exe 同目录；\n" +
+            "  安装版在 %LOCALAPPDATA%\\Programs\\CuktechTray\\（不可写时退到\n" +
+            "  %LOCALAPPDATA%\\CuktechTray\\settings.json）。\n" +
+            "· 登录会话 session.json 与运行日志 logs/ 在 %LOCALAPPDATA%\\CuktechTray\\；\n" +
+            "  会话含 token，只是为了下次启动少扫一次码；日志只留本机、不自动上传。\n" +
             "\n" +
             "三、不会做的事\n" +
-            "· 不上传任何数据。10 号 Ultra 读功率走电脑和充电器之间的蓝牙；\n" +
-            "  万象屏 AP01（电能基站）读功率走米家云 RPC，每 5 秒一次，\n" +
-            "  请求里只带设备 did 和属性号，不带账号密码。\n" +
-            "· 启动时后台查一次更新（默认开、右键菜单里能关），\n" +
-            "  只拉公开的发布列表，不带任何账号信息。\n" +
+            "· 只与小米云和 GitHub 更新接口通信，不埋点、不上传到自建服务器。\n" +
+            "· 15 号电能基站不用蓝牙：每 5 秒经小米云读取四口功率 / 开关 / 总功率 / 模式，\n" +
+            "  面板上的开关与场景模式操作也经小米云下发。\n" +
+            "· 旧版 10 号 Ultra 才走电脑与充电器之间的蓝牙（不经过网络），充电器不存电脑信息。\n" +
+            "· 启动时后台查一次本仓库的公开更新列表（可在 设置 → 通用 关闭），不带账号信息。\n" +
             "\n" +
             "四、想清干净\n" +
-            "· 删掉 settings.json 和 session.json，或用安装程序卸载，本机就什么都不剩。\n" +
-            "· 蓝牙那一侧不留任何东西，充电器自身也不存电脑的信息。";
+            "· 退出程序后删除 settings.json、session.json 与 logs/，或用卸载，本机不再保留配对与会话。\n" +
+            "· 小米云上的账号与设备记录请按米家 App / 小米隐私政策处理。";
         LogSink.Write("[wizard] 用户点了隐私说明");
         Native.MessageBoxW(Hwnd, text, "隐私说明 · 酷态科托盘", Native.MB_OK | Native.MB_ICONINFORMATION);
     }
@@ -622,15 +624,15 @@ internal sealed class WizardWindow : WinBase
     private void PaintWelcome(Graphics g)
     {
         const string body =
-            "用米家 App 扫一下码，就能把这台充电器接到电脑上。\n" +
+            "用米家 App 扫一下码，登录小米账号并读取这台 15 号电能基站。\n" +
             "\n" +
-            "扫码只是把它自己的设备凭据（Mac 和 token）读到本机，\n" +
-            "之后每次开机自动连，不用再扫。\n" +
+            "登录会话与设备档案只保存在本机，之后每次启动自动读取，\n" +
+            "不用再扫。\n" +
             "\n" +
-            "凭据只写在本机的 settings.json 里，不会发到任何地方。";
+            "凭据只写在本机，不会发到任何其它地方（日常读取经小米云）。";
         Lines(g, body, _fBody, Dim, S(PadX), S(66), S(DesignW - PadX * 2), S(24), 8);
 
-        Text(g, "支持 Windows 10 / 11，需要电脑有蓝牙", _fSmall, Faint, S(PadX), S(BtnY - 62), S(320), S(20));
+        Text(g, "支持 Windows 10 / 11 · 云端读取，无需蓝牙", _fSmall, Faint, S(PadX), S(BtnY - 62), S(320), S(20));
 
         // 隐私说明入口：一句话讲清「只换一次凭据」，点开看全文
         GdiText.Draw(g, "隐私说明：扫码只为换一次设备凭据，其余全留本机（点这里看全文）", _fSmall,

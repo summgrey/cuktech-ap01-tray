@@ -14,7 +14,7 @@ namespace CuktechTray;
 internal sealed class ConsentWindow : WinBase
 {
     private const int DesignW = 500;
-    private const int DesignH = 546;   // 0.4.7：原来 604 太松，正文下面空出一大块，收紧到刚够
+    private const int DesignH = 656;   // 0.6.5：正文改为米家云 / AP01 实际口径后加高，保证底部与按钮不重叠
     private const int PadX = 28;
     private const int BtnH = 42;
     private const int BtnY = DesignH - 24 - BtnH;      // 480
@@ -37,29 +37,34 @@ internal sealed class ConsentWindow : WinBase
     private static readonly Color Faint = Color.FromArgb(110, 117, 126);
     private static readonly Color Ok = WattStyle.Ok;
 
-    /// <summary>四段正文：跟 README 的「隐私」一节、向导里的隐私弹窗保持同一套说法。</summary>
+    /// <summary>四段正文：按 0.6.5 起的实际行为（AP01 走米家云 RPC，不再说「只走蓝牙」）撰写；向导里的隐私弹窗保持同一口径。</summary>
     private static readonly (string Head, string[] Lines)[] Sections =
     {
         ("一、扫码登录时会做什么", new[]
         {
-            "只跟小米云要一张登录二维码，你在手机米家 App 里扫码、确认。",
-            "账号、密码、验证码都在你手机上，本程序看不见，也拿不到。",
-            "小米云只返回这台充电器的 Mac 和 12 字节 token。",
+            "只与小米云通信：申请二维码，你在手机米家 App 里扫码确认。",
+            "账号、密码、验证码只在手机与小米云，本程序看不见也拿不到。",
+            "登录后返回会话与设备清单；只本地筛出 15 号电能基站（AP01），",
+            "其它设备只计数跳过，不读属性、不显示名称、不调蓝牙密钥。",
         }),
         ("二、数据留在哪里", new[]
         {
-            "只写进本机的 settings.json：便携版在 exe 同目录，安装版在 %LOCALAPPDATA%\\CuktechTray。",
-            "登录会话 session.json 也留在同一目录，只是为了下次重新配置时少扫一次码。",
+            "settings.json（设备标识、界面设置）：便携版在 exe 同目录；",
+            "安装版在 %LOCALAPPDATA%\\Programs\\CuktechTray\\。",
+            "session.json（登录会话）与 logs/ 日志在 %LOCALAPPDATA%\\CuktechTray\\，",
+            "只留在本机、不自动上传；会话用来下次启动少扫一次码。",
         }),
         ("三、不会做的事", new[]
         {
-            "不上传任何数据。日常读功率走电脑和充电器之间的蓝牙，不经过网络。",
-            "启动时会在后台查一次更新（默认开，右键菜单里能关），只拉公开的发布列表。",
+            "只与小米云和 GitHub 更新接口通信，不埋点、不上传到自建服务器。",
+            "15 号电能基站不用蓝牙：每 5 秒经云端读功率，开关/模式经云端下发。",
+            "旧版 10 号 Ultra 才走电脑与充电器的蓝牙，充电器不存电脑信息。",
+            "启动时后台拉本仓库公开更新列表（设置 → 通用 可关），不带账号信息。",
         }),
         ("四、想清干净", new[]
         {
-            "删掉 settings.json 和 session.json，或者用安装程序卸载，本机就什么都不剩。",
-            "蓝牙那一侧不留任何东西，充电器自身也不存电脑的信息。",
+            "退出后删除 settings.json、session.json、logs/，或卸载即清干净。",
+            "云端账号与设备记录按米家 App / 小米隐私政策处理。",
         }),
     };
 
@@ -217,6 +222,7 @@ internal sealed class ConsentWindow : WinBase
     {
         if (_answered) return;
         _settings.PrivacyAccepted = true;
+        _settings.PrivacyVersion = Settings.CurrentPrivacyVersion;
         try { _settings.Save(); }
         catch (Exception ex) { LogSink.Write("[consent] 保存 settings 失败: " + ex.Message); }
         _agreed = true;
@@ -336,8 +342,8 @@ internal sealed class ConsentWindow : WinBase
             y += S(SectionGap);
         }
 
-        // 按钮上方一行小字：说清楚「不同意」会发生什么，省得用户以为点错了会被记仇
-        TextC(g, "点「不同意，退出」不会写任何文件，也不会连蓝牙。", _fFoot, Faint,
+        // 按钮上方一行小字：说清楚「不同意」会发生什么
+        TextC(g, "点「不同意，退出」不会保存设置或登录信息，程序直接退出。", _fFoot, Faint,
             S(PadX), S(BtnY - 26), S(DesignW - PadX * 2), S(18));
 
         DrawButton(g, AgreeRect(), "同意并继续", true, _hover == HitAgree);

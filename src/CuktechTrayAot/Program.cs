@@ -692,8 +692,9 @@ internal static class Program
         if (Has(args, "--alpha-probe")) return DiagAlpha();
 
         // 第一次打开：先把隐私说明摆出来，点「同意并继续」才往下走（用户明确要的门）。
+        // 0.6.5 起隐私说明改成米家云 / AP01 实际口径，旧版同意过的（PrivacyVersion < 当前）要再看一遍。
         // 上面那些 --render-* / --selftest / --check-update 早就 return 了，不会被这扇门挡住。
-        if (!settings.PrivacyAccepted)
+        if (!settings.PrivacyAccepted || settings.PrivacyVersion < Settings.CurrentPrivacyVersion)
         {
             var consent = new ConsentWindow(settings);
             bool agreed = consent.Ask();

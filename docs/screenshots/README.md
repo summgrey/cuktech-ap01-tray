@@ -16,3 +16,4 @@ They use **fixed sample values** (for example `C1: 65.0 W`, total `87.2 W`) and 
 | `settings_taskbar_off.png` | Taskbar widget hidden state ("未显示" capsule, faded preview) |
 | `settings_general.png` | Settings → General |
 | `settings_about.png` | Settings → About |
+| `privacy-consent.png` | First-run privacy notice (`--standalone --render-consent --out docs/screenshots`) |

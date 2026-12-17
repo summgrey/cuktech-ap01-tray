@@ -2,6 +2,13 @@
 
 本文件只记录本仓库相对上游 [Blank2007/cuktech-ultra-tray](https://github.com/Blank2007/cuktech-ultra-tray) 0.6.3 的改动；上游历史见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
 
+## 0.6.5 — 2026-12-17
+
+- **隐私说明更新为实际行为**：首启隐私窗口（`ConsentWindow`）与向导内隐私弹窗（`WizardWindow`）原先仍是上游 10 号 Ultra 蓝牙口径（「只返回 Mac 和 12 字节 token」「不上传任何数据、日常走蓝牙」等）。现改为实际口径：与小米云扫码登录并用 `home/rpc` 每 5 秒读取 / 下发，本地仅筛出 AP01；其它设备只计数跳过、不读属性不显示名称；说明 `settings.json`（便携版 exe 目录 / 安装版 `%LOCALAPPDATA%\Programs\CuktechTray\`）、`session.json` 与 `logs/`（`%LOCALAPPDATA%\CuktechTray\`）位置；明确与 GitHub 更新接口通信及 10 号 Ultra 旧蓝牙路径保留；清理说明改为删除本机文件或卸载即清干净。
+- 首启窗口加高到 500×656 dip，正文与底部按钮不重叠；向导欢迎页去掉「需要电脑有蓝牙」改为云端读取。
+- **重新确认**：新增 `PrivacyVersion`（当前 2）；旧配置（`PrivacyAccepted=true` 且无版本号）或未同意过的，升级后首次启动会再看一遍新版隐私说明，点同意并继续后写回版本号。
+- 版本号 0.6.5；截图新增 `docs/screenshots/privacy-consent.png` 并更新 6 张设置页（关于页版本号 0.6.5）。
+
 ## 0.6.4 — 2026-12-17
 
 - **应用内更新改为指向本仓库**：`UpdateCheck.RepoUrl` / `LatestApi` → `https://github.com/summgrey/cuktech-ap01-tray`；关于窗「项目主页」同步更新，副标题与适配设备信息改为 15 号电能基站（AP01）。

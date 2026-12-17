@@ -390,6 +390,12 @@ internal sealed class Settings
     /// </summary>
     public bool PrivacyAccepted { get; set; }
 
+    /// <summary>当前隐私说明版本。0.6.5 起内容按米家云 / AP01 实际行为重写；旧版同意过的（版本 0）会再看一遍新说明。</summary>
+    public const int CurrentPrivacyVersion = 2;
+
+    /// <summary>用户已同意的隐私说明版本（0 = 从未同意 / 旧版口径）。</summary>
+    public int PrivacyVersion { get; set; }
+
     private static string? _resolvedPath;
 
     /// <summary>
