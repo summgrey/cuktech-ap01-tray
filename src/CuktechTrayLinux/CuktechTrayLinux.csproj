@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CuktechTray</AssemblyName>
+    <RootNamespace>CuktechTrayLinux</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationManifest></ApplicationManifest>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <!-- 自包含发布用文件夹，不打成单文件：Avalonia 的原生库在单文件里更容易丢。 -->
+    <PublishSingleFile>false</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.23" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.23" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\tray-icon.png" />
+  </ItemGroup>
+
+  <!-- 协议、配置、轮询跟 Windows 共用一份源码。传输层 partial 在本目录。 -->
+  <ItemGroup>
+    <Compile Include="..\CuktechTray\Models.cs" Link="Shared\Models.cs" />
+    <Compile Include="..\CuktechTray\WattStyle.cs" Link="Shared\WattStyle.cs" />
+    <Compile Include="..\CuktechTray\LogSink.cs" Link="Shared\LogSink.cs" />
+    <Compile Include="..\CuktechTray\Settings.cs" Link="Shared\Settings.cs" />
+    <Compile Include="..\CuktechTray\DeviceClient.cs" Link="Shared\DeviceClient.cs" />
+    <Compile Include="..\CuktechTray\IDeviceView.cs" Link="Shared\IDeviceView.cs" />
+    <Compile Include="..\CuktechTray\DeviceSettings.cs" Link="Shared\DeviceSettings.cs" />
+    <Compile Include="..\CuktechTray\Capture.cs" Link="Shared\Capture.cs" />
+    <Compile Include="..\CuktechTray\WidgetLabel.cs" Link="Shared\WidgetLabel.cs" />
+    <Compile Include="..\CuktechMible\*.cs" Link="Shared\Mible\%(Filename)%(Extension)" />
+    <Compile Include="..\CuktechLogin\XiaomiClient.cs" Link="Shared\Login\XiaomiClient.cs" />
+    <Compile Include="..\CuktechLogin\MiCrypto.cs" Link="Shared\Login\MiCrypto.cs" />
+    <Compile Include="..\CuktechLogin\Models.cs" Link="Shared\Login\Models.cs" />
+    <Compile Include="..\CuktechTrayAot\DeviceHub.cs" Link="Shared\DeviceHub.cs" />
+    <Compile Include="..\CuktechTrayAot\TimerService.cs" Link="Shared\TimerService.cs" />
+    <Compile Include="..\CuktechTrayAot\PowerHistory.cs" Link="Shared\PowerHistory.cs" />
+  </ItemGroup>
+
+</Project>
