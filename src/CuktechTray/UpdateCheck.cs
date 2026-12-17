@@ -10,9 +10,10 @@ namespace CuktechTray;
 /// </summary>
 internal static class UpdateCheck
 {
-    public const string RepoUrl = "https://github.com/Blank2007/cuktech-ultra-tray";
+    /// <summary>本衍生版（AP01）的 GitHub 仓库：更新检查、发布页与下载地址都指向这里。</summary>
+    public const string RepoUrl = "https://github.com/summgrey/cuktech-ap01-tray";
     // GitHub 的 API 域名跟网页域名不同，这里要 api.github.com，路径还要带 /repos/
-    private static readonly Uri LatestApi = new("https://api.github.com/repos/Blank2007/cuktech-ultra-tray/releases/latest");
+    private static readonly Uri LatestApi = new("https://api.github.com/repos/summgrey/cuktech-ap01-tray/releases/latest");
 
     /// <summary>Ok=false 表示这次没问成（没网、被墙、GitHub 限流），Error 里是原因。</summary>
     /// <para>

@@ -2,6 +2,14 @@
 
 本文件只记录本仓库相对上游 [Blank2007/cuktech-ultra-tray](https://github.com/Blank2007/cuktech-ultra-tray) 0.6.3 的改动；上游历史见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
 
+## 0.6.4 — 2026-12-17
+
+- **应用内更新改为指向本仓库**：`UpdateCheck.RepoUrl` / `LatestApi` → `https://github.com/summgrey/cuktech-ap01-tray`；关于窗「项目主页」同步更新，副标题与适配设备信息改为 15 号电能基站（AP01）。
+- 程序集版本升到 **0.6.4**（`<Version>0.6.4</Version>`）；后续版本按 `v<主>.<次>.<修订>` 标签发布，资产命名 `CuktechTray-<版本>.exe`（带 GitHub `digest` SHA256）。
+- 「设置 → 关于 → 检查更新」/「启动时检查更新」现在会发现本仓库新版，确认后下载、校验 SHA256、替换并自动重启；绿色版文件名里的版本号同步更新，安装版保持 `CuktechTray.exe`。
+- 旧版 `v0.6.3-ap01.1` 的 exe 内置更新仍指向上游，需要手动覆盖一次到 0.6.4 才能进入本仓库更新通道。
+- 新增维护者发版说明 [docs/RELEASING.md](docs/RELEASING.md)。
+
 ## 0.6.3-ap01.1 — 2026-12-17
 
 首个公开的 AP01（酷态科 15 号电能基站）版本。程序内部版本号仍沿用上游 `0.6.3`，以本文件与构建日期区分。

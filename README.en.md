@@ -33,8 +33,10 @@ More screenshots are in [docs/screenshots/](docs/screenshots/) (offline renders 
 
 ### Updating
 
-- Exit the tray app, overwrite the installed (or portable) `CuktechTray.exe` with a newer one, keep `settings.json`, restart. The login session lives in `%LOCALAPPDATA%\CuktechTray\`, so a new QR scan is usually unnecessary.
-- ⚠️ **Do not use the in-app "Check for updates…"**: it queries the upstream `Blank2007/cuktech-ultra-tray` releases, which do not support AP01; auto-replacing this fork with upstream would remove 15 Power Base support. Disable "Check for updates on start" in Settings → General.
+- **From 0.6.4, in-app updates work**: Settings → About → **Check for updates** (or keep "Check for updates on start" enabled). The app downloads `CuktechTray-<version>.exe` from this repository's Releases, verifies the SHA256 digest supplied by GitHub, replaces the running exe and restarts; `settings.json` and the login session are kept.
+- **Older builds must be upgraded manually once**: `v0.6.3-ap01.1` and earlier still point the update check to the upstream repository (which has no AP01 support). Exit the tray app, replace the exe with 0.6.4 (or run 0.6.4 → Settings → About → "Install on this PC"), then start it again — subsequent updates can be done in-app.
+- Manual update: exit the tray app, overwrite `CuktechTray.exe` with the new build, keep `settings.json`, restart. The login session lives in `%LOCALAPPDATA%\CuktechTray\`, so a new QR scan is usually unnecessary.
+- Maintainer release steps: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Build & test
 

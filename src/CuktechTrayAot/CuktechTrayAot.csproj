@@ -10,7 +10,7 @@
     <AssemblyName>CuktechTray</AssemblyName>
     <RootNamespace>CuktechTray</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.6.3</Version>
+    <Version>0.6.4</Version>
     <PublishAot>true</PublishAot>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <InvariantGlobalization>true</InvariantGlobalization>

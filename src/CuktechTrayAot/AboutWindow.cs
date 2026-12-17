@@ -64,9 +64,9 @@ internal sealed class AboutWindow : WinBase
     /// <summary>信息块三行：label 在左、value 右对齐。第 0 行整行可点（项目主页）。</summary>
     private static readonly (string Label, string Value)[] InfoRows =
     {
-        ("项目主页", "github.com/Blank2007/cuktech-ultra-tray"),
+        ("项目主页", "github.com/summgrey/cuktech-ap01-tray"),
         ("手机 App", "米家"),
-        ("实测固件", "2.1.2_0073"),
+        ("适配设备", "15 号电能基站（AP01）"),
     };
 
     /// <summary>
@@ -461,7 +461,7 @@ internal sealed class AboutWindow : WinBase
             TextAnchor.Right);
 
         // 副标题两句分开写死：这是全窗唯一「断在哪有意义」的文案（「不是官方的」得自成一行）
-        Text(g, "酷态科 10 号 Ultra 的托盘功率表，第三方小工具，", _fSub, Faint,
+        Text(g, "酷态科 15 号电能基站的托盘功率表，第三方小工具，", _fSub, Faint,
             S(PadX), S(SubY), textW, S(SubLineH));
         Text(g, "不是小米或酷态科官方出的。", _fSub, Faint,
             S(PadX), S(SubY) + S(SubLineH), textW, S(SubLineH));
