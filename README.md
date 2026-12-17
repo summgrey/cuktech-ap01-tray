@@ -59,7 +59,7 @@
 - 手动更新：托盘右键「退出」→ 用新版 `CuktechTray-<版本>.exe` 覆盖安装目录（或绿色版目录）的 `CuktechTray.exe`，保留 `settings.json` → 从开始菜单/快捷方式重新打开。登录会话在 `%LOCALAPPDATA%\CuktechTray\`，通常无需重新扫码。
 - 更新完成后程序会重新连接云端设备（约 4 秒）；会话过期时需重新扫码。
 - 卸载：Windows「设置 → 应用 → CuktechTray → 卸载」，或在托盘菜单点「从这台电脑卸载…」。卸载删除安装目录及其中 `settings.json`，不删除 `%LOCALAPPDATA%\CuktechTray\`（会话 / 日志）。
-- 维护者发版流程见 [docs/RELEASING.md](docs/RELEASING.md)。
+- 维护者发版流程见 [docs/RELEASING.md](docs/RELEASING.md)：**按批次发布**，不是每次小改都发版；平时改动不会打扰你更新，攒够改动后统一升版本号并发布一次 Release。
 
 ---
 
